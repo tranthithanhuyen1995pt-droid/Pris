@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101426">
+<title>Prismora: Tile Odyssey — Privacy Portal</title>
+<style>
+:root{--bg:#0d1020;--panel:#171c33;--panel2:#1d2440;--line:#30395e;--text:#f4f5ff;--muted:#aab1d0;--cyan:#74e5e8;--violet:#a997ff;--gold:#f4d58a;--pink:#f3a6d2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -15%,#35366b 0%,transparent 42%),radial-gradient(circle at 90% 35%,#24234b 0%,transparent 25%),var(--bg);line-height:1.65}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:47px 47px;mask-image:linear-gradient(to bottom,#000,transparent 80%)}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.shell{width:min(1120px,calc(100% - 36px));margin:auto;position:relative}
+.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff16}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.08em}.gem{width:38px;height:38px;display:grid;place-items:center;border:1px solid #9c91ff88;border-radius:12px;background:linear-gradient(145deg,#7064c9,#292b57);box-shadow:0 0 24px #9184ff55;font-size:20px}
+.brand small{display:block;font-size:10px;letter-spacing:.2em;color:var(--muted);font-weight:600}.top-link{font-size:13px;color:var(--muted);border:1px solid var(--line);padding:9px 14px;border-radius:999px}
+.hero{padding:74px 0 45px;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;border:1px solid #74e5e844;background:#74e5e80d;padding:7px 13px;border-radius:99px}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.05;letter-spacing:-.045em;margin:22px 0 15px}.gradient{background:linear-gradient(100deg,#fff 10%,#a9a0ff 48%,#75e8e4 90%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{max-width:650px;margin:0 auto;color:var(--muted);font-size:16px}.meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:25px}.chip{font-size:12px;color:#d9defa;background:#ffffff0b;border:1px solid #ffffff18;padding:7px 12px;border-radius:8px}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:24px;align-items:start;padding:20px 0 80px}.side{position:sticky;top:18px;background:#151a30cc;border:1px solid var(--line);border-radius:18px;padding:18px;backdrop-filter:blur(12px)}.side h3{margin:0 0 12px;font-size:11px;letter-spacing:.17em;color:var(--muted);text-transform:uppercase}.side a{display:block;padding:9px 10px;margin:3px 0;color:#c6cce8;font-size:13px;border-radius:9px}.side a:hover{background:#ffffff0c;color:var(--cyan);text-decoration:none}.side .index{color:#858db4;font-variant-numeric:tabular-nums;margin-right:8px}
+.content{min-width:0}.intro-card{padding:22px 24px;border:1px solid #8c80e955;border-radius:16px;background:linear-gradient(120deg,#6e62bd24,#56c7cb0b);margin-bottom:17px}.intro-card strong{color:var(--gold)}.section{scroll-margin-top:24px;background:linear-gradient(145deg,#1a2039f2,#14192ef2);border:1px solid var(--line);border-radius:16px;margin-bottom:13px;overflow:hidden;box-shadow:0 12px 35px #00000018}.section summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 20px;font-weight:750}.section summary::-webkit-details-marker{display:none}.num{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--cyan);background:#74e5e812;border:1px solid #74e5e83d;font-size:12px}.section summary .arrow{margin-left:auto;color:#8790bb;transition:transform .2s}.section[open] summary .arrow{transform:rotate(180deg)}.section-body{padding:0 24px 22px 68px;color:#c0c7e2;font-size:14px}.section-body p{margin:0 0 12px}.section-body ul{padding-left:19px;margin:8px 0 14px}.section-body li{padding:3px 0}.section-body strong{color:#f1f2ff}.note{padding:13px 15px;background:#0d1226;border:1px solid #30395e;border-left:3px solid var(--violet);border-radius:9px;margin:14px 0}.email{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #74e5e855;background:#74e5e80d;border-radius:10px;font-weight:700;overflow-wrap:anywhere}
+.footer{border-top:1px solid #ffffff18;padding:26px 0 40px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#8189ac;font-size:12px}.footer b{color:#d8dcf6}.back{color:var(--muted)}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static}.side nav{display:grid;grid-template-columns:1fr 1fr;gap:2px}.hero{padding:54px 0 30px}.section-body{padding:0 18px 20px 18px}.section summary{padding:15px}.top-link{font-size:11px}.intro-card{padding:18px}}
+@media(prefers-reduced-motion:no-preference){.section{animation:rise .45s both}.section:nth-of-type(2){animation-delay:.04s}.section:nth-of-type(3){animation-delay:.08s}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header class="shell topbar">
+  <a class="brand" href="#top" aria-label="Prismora home"><span class="gem">✧</span><span>PRISMORA<small>TILE ODYSSEY</small></span></a>
+  <a class="top-link" href="mailto:tranthithanhuyen1995pt@gmail.com">✉ CONTACT SUPPORT</a>
+</header>
+<main id="top" class="shell">
+  <section class="hero">
+    <span class="eyebrow">✦ PLAYER TRUST CENTER</span>
+    <h1><span class="gradient">Privacy Policy</span></h1>
+    <p>Your journey is yours. Explore how Prismora: Tile Odyssey collects, uses, protects, and retains information when you use the Application.</p>
+    <div class="meta"><span class="chip">✧ Prismora: Tile Odyssey</span><span class="chip">Effective · 22 Dec 2026</span><span class="chip">Service Provider · GaryOldmankind</span></div>
+  </section>
+  <div class="layout">
+    <aside class="side">
+      <h3>Explore policy</h3>
+      <nav>
+        <a href="#collection"><span class="index">01</span>Information collected</a>
+        <a href="#tracking"><span class="index">02</span>Cookies & tracking</a>
+        <a href="#rights"><span class="index">03</span>Your rights</a>
+        <a href="#thirdparty"><span class="index">04</span>Third-party access</a>
+        <a href="#transfers"><span class="index">05</span>Data transfers</a>
+        <a href="#optout"><span class="index">06</span>Opt-out rights</a>
+        <a href="#retention"><span class="index">07</span>Data retention</a>
+        <a href="#children"><span class="index">08</span>Children</a>
+        <a href="#security"><span class="index">09</span>Security</a>
+        <a href="#changes"><span class="index">10</span>Changes & consent</a>
+        <a href="#contact"><span class="index">11</span>Contact us</a>
+      </nav>
+    </aside>
+    <section class="content">
+      <div class="intro-card"><strong>Welcome, adventurer.</strong> This policy applies to the Prismora: Tile Odyssey mobile application and related services operated by GaryOldmankind (the “Application”). GaryOldmankind is referred to as the “Service Provider”.</div>
+
+      <details class="section" id="collection" open><summary><span class="num">01</span> Information Collection and Use <span class="arrow">⌄</span></summary><div class="section-body">
+        <p>The Application collects information when you download and use it. This information may include:</p><ul><li>Your device’s Internet Protocol (IP) address.</li><li>The pages of the Application you visit, and the time, date, and duration of your visits.</li><li>The time spent using the Application.</li><li>The mobile operating system you use.</li></ul>
+        <p>For a better experience, the Service Provider may require certain personally identifiable information. Information requested will be retained and used as described in this policy.</p>
+        <p>The Service Provider may also use information you provide to send important information, required notices, and, where permitted by law, marketing communications.</p>
+      </div></details>
+
+      <details class="section" id="tracking"><summary><span class="num">02</span> Cookies and Tracking Technologies <span class="arrow">⌄</span></summary><div class="section-body">
+        <p>The Application or its third-party SDKs may use cookies, SDKs, pixels, and similar technologies to support functionality, analytics, or service delivery.</p><p>Where required by applicable law, the Service Provider will obtain consent before using non-essential tracking technologies.</p>
+      </div></details>
+
+      <details class="section" id="rights"><summary><span class="num">03</span> Your Rights <span class="arrow">⌄</span></summary><div class="section-body">
+        <p>You may request access to, correction of, or deletion of your personal data held by the Service Provider. You may also withdraw consent where processing is based on consent.</p>
+        <p><strong>California privacy rights (CCPA/CPRA):</strong> If you are a California resident, you have the right to know what personal information is collected, request deletion, opt out of the sale or sharing of personal information, and receive non-discriminatory treatment for exercising these rights.</p>
+        <p>To exercise these rights, contact the Service Provider:</p><a class="email" href="mailto:tranthithanhuyen1995pt@gmail.com">✉ tranthithanhuyen1995pt@gmail.com</a>
+      </div></details>
+
+      <details class="section" id="thirdparty"><summary><span class="num">04</span> Third-Party Access <span class="arrow">⌄</span></summary><div class="section-body">
+        <p>Only aggregated, anonymized data is periodically transmitted to external services to help the Service Provider improve the Application and its services. The Service Provider may share information with third parties as described in this policy.</p>
+        <p>The Application uses third-party services that have their own privacy policies regarding data handling:</p><ul><li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Play Services — Privacy Policy ↗</a></li></ul>
+        <p>The Service Provider may disclose User Provided and Automatically Collected Information:</p><ul><li>As required by law, such as to comply with a subpoena or similar legal process.</li><li>When disclosure is believed in good faith to be necessary to protect rights or safety, investigate fraud, or respond to a government request.</li><li>To trusted service providers working on its behalf, without independent use of the disclosed information, and who agree to follow this policy.</li></ul>
+      </div></details>
+
+      <details class="section" id="transfers"><summary><span class="num">05</span> International Data Transfers <span class="arrow">⌄</span></summary><div class="section-body">
+        <p>The Service Provider or its third-party service providers may transfer personal data to countries outside your country of residence, including outside the European Economic Area (EEA).</p><p>Where applicable law requires safeguards, the Service Provider will use appropriate mechanisms, which may include:</p><ul><li>Standard Contractual Clauses (SCCs) approved by the European Commission.</li><li>Adequacy decisions or other legally recognized transfer mechanisms.</li><li>Your consent, where required and legally permitted.</li></ul><p>Data protection laws in other countries may differ from those in your jurisdiction. Where required by law, appropriate safeguards and consent will be applied.</p>
+      </div></details>
+
+      <details class="section" id="optout"><summary><span class="num">06</span> Opt-Out Rights <span class="arrow">⌄</span></summary><div class="section-body">
+        <p>You can stop further collection of information from your mobile device by uninstalling the Application.</p><div class="note">Uninstalling stops the Application from collecting data from your device, but it does not automatically delete information already transmitted to the Service Provider or third parties.</div><p>To request deletion of personal data or withdraw consent, contact <a href="mailto:tranthithanhuyen1995pt@gmail.com">the Service Provider</a>.</p>
+      </div></details>
+
+      <details class="section" id="retention"><summary><span class="num">07</span> Data Retention Policy <span class="arrow">⌄</span></summary><div class="section-body">
+        <p>The Service Provider retains personal data based on its necessity for the stated purposes:</p><ul><li><strong>User Provided Data:</strong> For the duration of your use of the Application plus 12 months thereafter, unless longer retention is required by law.</li><li><strong>Automatically Collected Data:</strong> Up to 24 months from collection, unless longer retention is required for legal compliance.</li><li><strong>Aggregated and Anonymized Data:</strong> Indefinitely, as it no longer identifies you.</li><li><strong>Data required for legal compliance:</strong> As long as required by applicable law.</li></ul><p>You may request deletion of your personal data, subject to legal retention obligations. Some User Provided Data may be required for the Application to function properly.</p>
+      </div></details>
+
+      <details class="section" id="children"><summary><span class="num">08</span> Children <span class="arrow">⌄</span></summary><div class="section-body">
+        <p>The Application is not intended for children under 16 years of age, or such higher age as required by applicable law. The Service Provider does not knowingly solicit data from children or market the Application to them.</p><p>Where parental or guardian consent is required by law, the Application is not intended for use without that consent. If the Service Provider discovers that a child has provided personal information in violation of applicable law, it will immediately delete that information from its servers.</p><p>Parents or guardians who believe a child has provided personal information may contact the Service Provider so appropriate action can be taken.</p>
+      </div></details>
+
+      <details class="section" id="security"><summary><span class="num">09</span> Security and Data Breach Notification <span class="arrow">⌄</span></summary><div class="section-body">
+        <p>The Service Provider is concerned with safeguarding the confidentiality of your information and provides physical, electronic, and procedural safeguards to protect information it processes and maintains.</p><p>If a data breach affects your personal data, the Service Provider will notify you in accordance with applicable legal requirements, including, where required, information about the nature of the breach and steps being taken to address it.</p>
+      </div></details>
+
+      <details class="section" id="changes"><summary><span class="num">10</span> Changes and Your Consent <span class="arrow">⌄</span></summary><div class="section-body">
+        <p>The Service Provider may update this Privacy Policy from time to time. Material changes will be notified by posting the updated policy with an effective date. Where required by law, consent will be sought before material changes take effect.</p><p>Previous versions are available upon request by contacting the Service Provider.</p><p>Where processing is based on consent, you provide consent by affirmatively opting in to the relevant feature or action. You may withdraw consent at any time without affecting processing carried out before withdrawal. Processing based on other lawful bases is carried out as described in this policy.</p>
+      </div></details>
+
+      <details class="section" id="contact"><summary><span class="num">11</span> Contact Us <span class="arrow">⌄</span></summary><div class="section-body">
+        <p>If you have questions regarding privacy while using the Application or about these practices, contact the Service Provider:</p><a class="email" href="mailto:tranthithanhuyen1995pt@gmail.com">✉ tranthithanhuyen1995pt@gmail.com</a>
+        <p style="margin-top:16px;color:#8992b7;font-size:12px">This Privacy Policy is effective as of 22 December 2026.</p>
+      </div></details>
+    </section>
+  </div>
+</main>
+<footer class="shell footer"><span><b>✧ PRISMORA: TILE ODYSSEY</b> · Privacy Portal</span><a class="back" href="#top">Back to top ↑</a><span>© GaryOldmankind</span></footer>
+<script>
+document.querySelectorAll('.side a').forEach(link=>link.addEventListener('click',()=>{const target=document.querySelector(link.getAttribute('href'));if(target&&target.tagName==='DETAILS')target.open=true;}));
+</script>
+</body>
+</html>
